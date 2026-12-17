@@ -111,7 +111,7 @@ namespace ComponentPanel.BarcodeScanner
         private void Btn_DisConnect_Click(object sender, EventArgs e)
         {
             EnableButton(false);
-            if (serialPort.IsOpen)
+            if (serialPort != null && serialPort.IsOpen)
             {
                 serialPort.Close();
             }
@@ -138,7 +138,10 @@ namespace ComponentPanel.BarcodeScanner
         {
             if (!string.IsNullOrEmpty(barcode))
             {
-                barcodes.Add(barcode);
+                if (!barcodes.Contains(barcode))
+                {
+                    barcodes.Add(barcode.Replace("\r", "").Replace("\n", ""));
+                }
 
                 this.Invoke(new Action(() => {
                     Rtb_Message.AppendText($"{DateTime.Now.ToString("HH:mm:ss fff")}：{barcode}");
